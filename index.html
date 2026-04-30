@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalcPro - Powerful SaaS Calculator</title>
+    <meta name="description" content="Use powerful calculator tools instantly. Unlock unlimited results with CalcPro.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --primary-hover: #0b5ed7;
+            --bg-color: #ffffff;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --card-bg: #ffffff;
+            --calc-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .text-primary-custom {
+            color: var(--primary-color) !important;
+        }
+
+        .bg-primary-custom {
+            background-color: var(--primary-color) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* Hover Cards */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(13, 110, 253, 0.1);
+            border-radius: 1rem;
+        }
+        
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 3rem rgba(13, 110, 253, 0.15) !important;
+        }
+
+        /* Calculator UI */
+        .calculator-card {
+            background-color: var(--calc-bg);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 1rem 3rem rgba(13, 110, 253, 0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .calc-screen {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: right;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .calc-history {
+            font-size: 1rem;
+            color: var(--text-muted);
+            min-height: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            border-radius: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            padding: 1rem 0;
+            border: 1px solid rgba(13, 110, 253, 0.2);
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .calc-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .calc-btn-op {
+            background-color: rgba(13, 110, 253, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .calc-btn-equal {
+            background-color: var(--primary-color);
+            color: white;
+            grid-column: span 2;
+        }
+
+        .calc-btn-equal:hover {
+            background-color: var(--primary-hover);
+        }
+        
+        .section-padding {
+            padding: 5rem 0;
+        }
+        
+        /* Navbar styling */
+        .navbar {
+            background-color: var(--bg-color);
+            border-bottom: 1px solid rgba(13, 110, 253, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--text-main) !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        /* Hero */
+        .hero-section {
+            padding: 6rem 0;
+            background: linear-gradient(to bottom, rgba(13, 110, 253, 0.05), var(--bg-color));
+        }
+
+        footer {
+            background-color: var(--calc-bg);
+            border-top: 1px solid rgba(13, 110, 253, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top transition-theme">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="bi bi-calculator-fill"></i> CalcPro
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-1 text-primary-custom"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-3 align-items-center mt-3 mt-lg-0">
+                    <a href="#" class="btn btn-outline-primary px-4 rounded-pill">Login</a>
+                    <a href="#pricing" class="btn btn-primary px-4 rounded-pill shadow-sm">Subscribe</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6 text-center text-lg-start">
+                    <h1 class="display-4 fw-bold mb-4 text-primary-custom">Use Powerful Calculator Tools Instantly</h1>
+                    <p class="lead mb-5 opacity-75">Try free now. Unlock unlimited results, history tracking, and advanced scientific formulas with our Pro Plan.</p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                        <a href="#calculator" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow">Start Free Trial</a>
+                        <a href="#features" class="btn btn-outline-primary btn-lg rounded-pill px-5 py-3 d-flex align-items-center justify-content-center gap-2">
+                            Learn More <i class="bi bi-arrow-down"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-5 d-flex align-items-center justify-content-center justify-content-lg-start gap-4">
+                        <div class="text-center">
+                            <h3 class="fw-bold mb-0 text-primary-custom counter" data-target="100000">0</h3>
+                            <small class="opacity-75">Calculations Made</small>
+                        </div>
+                        <div style="width: 1px; height: 40px; background-color: rgba(13, 110, 253, 0.2);"></div>
+                        <div class="text-center">
+                            <h3 class="fw-bold mb-0 text-primary-custom counter" data-target="50000">0</h3>
+                            <small class="opacity-75">Active Users</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" id="calculator">
+                    <!-- Calculator UI -->
+                    <div class="calculator-card position-relative">
+                        <div class="position-absolute top-0 end-0 mt-3 me-4">
+                            <span class="badge bg-primary rounded-pill" id="statusBadge">Free Tier</span>
+                        </div>
+                        <div class="calc-screen d-flex flex-column justify-content-end align-items-end mt-4">
+                            <div class="calc-history" id="calcHistory"></div>
+                            <div id="calcDisplay">0</div>
+                        </div>
+                        <div class="calc-grid">
+                            <button class="calc-btn calc-btn-op" onclick="calc.clearAll()">AC</button>
+                            <button class="calc-btn calc-btn-op" onclick="calc.deleteLast()">DEL</button>
+                            <button class="calc-btn calc-btn-op" onclick="calc.inputOp('%')">%</button>
+                            <button class="calc-btn calc-btn-op" onclick="calc.inputOp('/')">÷</button>
+
+                            <button class="calc-btn" onclick="calc.inputNum('7')">7</button>
+                            <button class="calc-btn" onclick="calc.inputNum('8')">8</button>
+                            <button class="calc-btn" onclick="calc.inputNum('9')">9</button>
+                            <button class="calc-btn calc-btn-op" onclick="calc.inputOp('*')">×</button>
+
+                            <button class="calc-btn" onclick="calc.inputNum('4')">4</button>
+                            <button class="calc-btn" onclick="calc.inputNum('5')">5</button>
+                            <button class="calc-btn" onclick="calc.inputNum('6')">6</button>
+                            <button class="calc-btn calc-btn-op" onclick="calc.inputOp('-')">-</button>
+
+                            <button class="calc-btn" onclick="calc.inputNum('1')">1</button>
+                            <button class="calc-btn" onclick="calc.inputNum('2')">2</button>
+                            <button class="calc-btn" onclick="calc.inputNum('3')">3</button>
+                            <button class="calc-btn calc-btn-op" onclick="calc.inputOp('+')">+</button>
+
+                            <button class="calc-btn" onclick="calc.inputNum('0')">0</button>
+                            <button class="calc-btn" onclick="calc.inputNum('.')">.</button>
+                            <button class="calc-btn calc-btn-equal" onclick="calc.calculate()">=</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold text-uppercase tracking-wider">Premium Features</span>
+                <h2 class="display-6 fw-bold mt-2">Everything You Need to Calculate</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="hover-card p-4 h-100 text-center">
+                        <div class="bg-primary-custom bg-opacity-10 text-primary-custom rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-lightning-charge-fill fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold">Instant Results</h4>
+                        <p class="opacity-75 mb-0">Experience lightning-fast calculations without any server delays. All logic happens directly in your browser.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="hover-card p-4 h-100 text-center">
+                        <div class="bg-primary-custom bg-opacity-10 text-primary-custom rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-cloud-arrow-up-fill fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold">Cloud Sync</h4>
+                        <p class="opacity-75 mb-0">Never lose your calculation history. We automatically sync your data securely to the cloud with Pro.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="hover-card p-4 h-100 text-center">
+                        <div class="bg-primary-custom bg-opacity-10 text-primary-custom rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-function fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold">Advanced Formulas</h4>
+                        <p class="opacity-75 mb-0">Access scientific modes, financial formulas, and custom constants tailored for your workflow.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section-padding bg-light" style="background-color: var(--calc-bg) !important;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold text-uppercase tracking-wider">Simple Pricing</span>
+                <h2 class="display-6 fw-bold mt-2">Choose Your Plan</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Free Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="hover-card p-5 h-100 d-flex flex-column">
+                        <h4 class="fw-bold">Free</h4>
+                        <div class="my-4">
+                            <span class="display-4 fw-bold">$0</span><span class="opacity-50">/mo</span>
+                        </div>
+                        <ul class="list-unstyled flex-grow-1 mb-4">
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> 1 calculation/day</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> Basic tools</li>
+                            <li class="mb-3 opacity-50"><i class="bi bi-x-circle me-2"></i> No history</li>
+                            <li class="mb-3 opacity-50"><i class="bi bi-x-circle me-2"></i> No scientific mode</li>
+                        </ul>
+                        <button class="btn btn-outline-primary py-3 rounded-pill fw-bold w-100" onclick="window.scrollTo(0,0)">Start Free</button>
+                    </div>
+                </div>
+                <!-- Pro Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="hover-card p-5 h-100 d-flex flex-column position-relative shadow-lg" style="border: 2px solid var(--primary-color);">
+                        <div class="position-absolute top-0 start-50 translate-middle badge bg-primary-custom rounded-pill py-2 px-3 fs-6">Most Popular</div>
+                        <h4 class="fw-bold text-primary-custom">Pro</h4>
+                        <div class="my-4">
+                            <span class="display-4 fw-bold">$9</span><span class="opacity-50">/mo</span>
+                        </div>
+                        <ul class="list-unstyled flex-grow-1 mb-4">
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> Unlimited calculations</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> History tracking</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> Scientific mode</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> No ads</li>
+                        </ul>
+                        <button class="btn btn-primary py-3 rounded-pill fw-bold w-100" data-bs-toggle="modal" data-bs-target="#billingModal">Subscribe Pro</button>
+                    </div>
+                </div>
+                <!-- Business Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="hover-card p-5 h-100 d-flex flex-column">
+                        <h4 class="fw-bold">Business</h4>
+                        <div class="my-4">
+                            <span class="display-4 fw-bold">$29</span><span class="opacity-50">/mo</span>
+                        </div>
+                        <ul class="list-unstyled flex-grow-1 mb-4">
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> Team access</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> API tools</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> Priority support</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i> Custom branding</li>
+                        </ul>
+                        <button class="btn btn-outline-primary py-3 rounded-pill fw-bold w-100" data-bs-toggle="modal" data-bs-target="#billingModal">Get Business</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold text-uppercase tracking-wider">Testimonials</span>
+                <h2 class="display-6 fw-bold mt-2">Loved by Professionals</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-5">
+                    <div class="hover-card p-4 h-100">
+                        <div class="d-flex text-warning mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fs-5 fst-italic mb-4">"CalcPro saved me hours. The instant cloud sync and history tracking meant I never lost a complex financial calculation again. The Pro plan is a no-brainer."</p>
+                        <div class="d-flex align-items-center gap-3 mt-auto">
+                            <div class="bg-primary-custom text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 50px; height: 50px;">JD</div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Jane Doe</h6>
+                                <small class="opacity-75">Financial Analyst</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="hover-card p-4 h-100">
+                        <div class="d-flex text-warning mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fs-5 fst-italic mb-4">"We integrated the business tier for our accounting team. The interface is clean, responsive, and the premium tools are exactly what we needed to boost productivity."</p>
+                        <div class="d-flex align-items-center gap-3 mt-auto">
+                            <div class="bg-primary-custom text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 50px; height: 50px;">MS</div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Mike Smith</h6>
+                                <small class="opacity-75">Accounting Director</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-padding bg-light" style="background-color: var(--calc-bg) !important;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold text-uppercase tracking-wider">FAQ</span>
+                <h2 class="display-6 fw-bold mt-2">Frequently Asked Questions</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item mb-3 border-0 hover-card overflow-hidden bg-transparent">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold bg-transparent" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How does the free limit work?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body opacity-75 pt-0">
+                                    You can try our basic calculator tools and perform your first calculation completely free. To unlock unlimited results and premium features like history sync, you'll need to upgrade to the Pro plan.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 hover-card overflow-hidden bg-transparent">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold bg-transparent collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Can I cancel my subscription anytime?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body opacity-75 pt-0">
+                                    Absolutely. You can manage your subscription from your dashboard and cancel anytime. Your premium access will continue until the end of your billing cycle.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 hover-card overflow-hidden bg-transparent">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold bg-transparent collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Is my payment information secure?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body opacity-75 pt-0">
+                                    Yes! We use industry-standard Stripe encryption for all payments. We do not store your credit card information on our servers.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="fw-bold text-primary-custom fs-5 mb-3 mb-md-0"><i class="bi bi-calculator-fill"></i> CalcPro</div>
+            <div class="opacity-75 mb-3 mb-md-0">&copy; 2026 CalcPro. All rights reserved.</div>
+            <div class="d-flex gap-4" id="contact">
+                <a href="#" class="text-decoration-none opacity-75 hover-primary" style="color: var(--text-main);">Privacy</a>
+                <a href="#" class="text-decoration-none opacity-75 hover-primary" style="color: var(--text-main);">Terms</a>
+                <a href="mailto:support@calcpro.com" class="text-decoration-none opacity-75 hover-primary" style="color: var(--text-main);">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Billing Modal -->
+    <div class="modal fade" id="billingModal" tabindex="-1" aria-labelledby="billingModalLabel" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background-color: var(--card-bg); color: var(--text-main); border: none; border-radius: 1rem; box-shadow: 0 1rem 3rem rgba(0,0,0,0.2);">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="modalCloseBtn"></button>
+                </div>
+                <div class="modal-body px-5 pb-5 pt-2">
+                    <div class="text-center mb-4">
+                        <div class="bg-primary-custom bg-opacity-10 text-primary-custom rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-lock-fill fs-2"></i>
+                        </div>
+                        <h3 class="fw-bold" id="billingModalLabel">Upgrade to Continue</h3>
+                        <p class="opacity-75">You've reached your free calculation limit. Subscribe to unlock unlimited results, history, scientific tools, and premium features.</p>
+                    </div>
+                    
+                    <form id="subscribeForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Full Name</label>
+                            <input type="text" class="form-control" required placeholder="Jane Doe" style="background-color: var(--calc-bg); border-color: rgba(13, 110, 253, 0.2); color: var(--text-main);">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Email Address</label>
+                            <input type="email" class="form-control" required placeholder="jane@example.com" style="background-color: var(--calc-bg); border-color: rgba(13, 110, 253, 0.2); color: var(--text-main);">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Select Plan</label>
+                            <select class="form-select" style="background-color: var(--calc-bg); border-color: rgba(13, 110, 253, 0.2); color: var(--text-main);">
+                                <option value="monthly">Monthly - $9/mo</option>
+                                <option value="yearly">Yearly - $79/yr (Save 26%)</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small">Card Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0" style="background-color: var(--calc-bg) !important; border-color: rgba(13, 110, 253, 0.2);"><i class="bi bi-credit-card text-muted"></i></span>
+                                <input type="text" class="form-control border-start-0 ps-0" required placeholder="0000 0000 0000 0000" style="background-color: var(--calc-bg); border-color: rgba(13, 110, 253, 0.2); color: var(--text-main);">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold fs-5 shadow">
+                            <i class="bi bi-shield-lock-fill me-2"></i> Subscribe Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="successToast" class="toast border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: var(--card-bg); color: var(--text-main);">
+            <div class="toast-header border-0 bg-transparent text-primary-custom">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <strong class="me-auto">Success</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body fw-medium">
+                Subscription Activated! All Pro features unlocked.
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application Logic -->
+    <script>
+        // DOM Elements
+        const display = document.getElementById('calcDisplay');
+        const historyDisplay = document.getElementById('calcHistory');
+        const statusBadge = document.getElementById('statusBadge');
+        
+        // Bootstrap instances
+        const billingModal = new bootstrap.Modal(document.getElementById('billingModal'));
+        const successToast = new bootstrap.Toast(document.getElementById('successToast'));
+
+        // App State
+        function checkSubscription() {
+            const expireStr = localStorage.getItem('calc_subscribed_until');
+            if (expireStr) {
+                if (new Date().getTime() < parseInt(expireStr)) {
+                    return true;
+                } else {
+                    localStorage.removeItem('calc_subscribed_until');
+                }
+            }
+            return false;
+        }
+
+        let isSubscribed = checkSubscription();
+        let freeUses = parseInt(localStorage.getItem('calc_free_uses') || '0');
+        
+        // Calculator State
+        const calc = {
+            current: '0',
+            previous: '',
+            operator: null,
+            waitingForNewVal: false,
+            
+            updateDisplay() {
+                display.textContent = this.current;
+                if (this.operator) {
+                    historyDisplay.textContent = `${this.previous} ${this.operator}`;
+                } else {
+                    historyDisplay.textContent = '';
+                }
+            },
+            
+            inputNum(num) {
+                if (this.waitingForNewVal) {
+                    this.current = num;
+                    this.waitingForNewVal = false;
+                } else {
+                    if (num === '.' && this.current.includes('.')) return;
+                    if (this.current === '0' && num !== '.') {
+                        this.current = num;
+                    } else {
+                        this.current += num;
+                    }
+                }
+                this.updateDisplay();
+            },
+            
+            inputOp(op) {
+                if (this.operator && !this.waitingForNewVal) {
+                    this.internalCalc();
+                } else {
+                    this.previous = this.current;
+                }
+                this.operator = op;
+                this.waitingForNewVal = true;
+                this.updateDisplay();
+            },
+            
+            internalCalc() {
+                let prev = parseFloat(this.previous);
+                let curr = parseFloat(this.current);
+                if (isNaN(prev) || isNaN(curr)) return;
+                
+                let res = 0;
+                switch (this.operator) {
+                    case '+': res = prev + curr; break;
+                    case '-': res = prev - curr; break;
+                    case '*': res = prev * curr; break;
+                    case '/': 
+                        if (curr === 0) { res = 'Error'; } 
+                        else { res = prev / curr; }
+                        break;
+                    case '%': res = prev % curr; break;
+                }
+                
+                // Format to avoid long decimals
+                if (typeof res === 'number') {
+                    res = Math.round(res * 100000000) / 100000000;
+                }
+                this.current = String(res);
+            },
+            
+            calculate() {
+                // Subscription Logic Intercept
+                isSubscribed = checkSubscription();
+                if (!isSubscribed) updateUI(); // Revert UI if expired
+                
+                if (!isSubscribed && freeUses >= 1) {
+                    billingModal.show();
+                    return;
+                }
+                
+                if (!this.operator) return;
+                
+                const oldExpr = `${this.previous} ${this.operator} ${this.current}`;
+                this.internalCalc();
+                this.operator = null;
+                this.waitingForNewVal = true;
+                
+                // Track Usage
+                if (!isSubscribed) {
+                    freeUses++;
+                    localStorage.setItem('calc_free_uses', freeUses);
+                } else {
+                    // Save history logic
+                    let historyStr = localStorage.getItem('calc_history') || '[]';
+                    let historyArr = JSON.parse(historyStr);
+                    historyArr.push(`${oldExpr} = ${this.current}`);
+                    localStorage.setItem('calc_history', JSON.stringify(historyArr));
+                }
+                
+                this.updateDisplay();
+            },
+            
+            clearAll() {
+                this.current = '0';
+                this.previous = '';
+                this.operator = null;
+                this.waitingForNewVal = false;
+                this.updateDisplay();
+            },
+            
+            deleteLast() {
+                if (this.waitingForNewVal) return;
+                if (this.current.length > 1) {
+                    this.current = this.current.slice(0, -1);
+                } else {
+                    this.current = '0';
+                }
+                this.updateDisplay();
+            }
+        };
+
+        // Initialize UI based on subscription
+        function updateUI() {
+            if (isSubscribed) {
+                statusBadge.textContent = 'Pro Plan';
+                statusBadge.classList.replace('bg-primary', 'bg-success');
+            } else {
+                statusBadge.textContent = 'Free Tier';
+                if (statusBadge.classList.contains('bg-success')) {
+                    statusBadge.classList.replace('bg-success', 'bg-primary');
+                }
+            }
+        }
+
+        // Subscribe Form Handler
+        document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Fake processing time
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                // Success
+                isSubscribed = true;
+                const expireTime = new Date().getTime() + 60000; // 1 minute
+                localStorage.setItem('calc_subscribed_until', expireTime.toString());
+                
+                billingModal.hide();
+                successToast.show();
+                updateUI();
+                
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                this.reset();
+                
+                // Execute pending calculation if any
+                if (calc.operator) {
+                    calc.calculate();
+                }
+            }, 1500);
+        });
+
+        // Animated Counters Logic
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText.replace(/,/g, '');
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc).toLocaleString();
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target.toLocaleString() + '+';
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Run animations when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            animateCounters();
+            updateUI();
+        });
+        
+        // Listen to keyboard for calculator
+        document.addEventListener('keydown', (e) => {
+            if ((e.key >= '0' && e.key <= '9') || e.key === '.') calc.inputNum(e.key);
+            if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/' || e.key === '%') calc.inputOp(e.key);
+            if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calc.calculate(); }
+            if (e.key === 'Backspace') calc.deleteLast();
+            if (e.key === 'Escape') calc.clearAll();
+        });
+
+    </script>
+</body>
+</html>
